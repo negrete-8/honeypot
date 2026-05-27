@@ -1,0 +1,49 @@
+# Secrets
+.env
+*.token
+*.key
+
+# Captured malware - NEVER commit
+malware_samples/
+captured_shells/
+c2_enum/
+downloads/
+
+# Databases
+*.db
+*.sqlite
+*.sqlite3
+attacker_score.db
+
+# Logs
+*.log
+logs/
+journalctl-*.txt
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+venv/
+env/
+ENV/
+.venv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Backups
+*.bak
+*.bak_*
+*.original.*
+
+# Build
+*.egg-info/
+dist/
+build/

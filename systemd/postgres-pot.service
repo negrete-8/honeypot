@@ -1,0 +1,22 @@
+[Unit]
+Description=Postgres Honeypot
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/webpot/app
+EnvironmentFile=/opt/webpot/.env
+ExecStart=/opt/webpot/venv/bin/python /opt/webpot/app/postgres_pot.py
+Restart=on-failure
+RestartSec=5
+
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/webpot/captured_shells /opt/webpot/malware_samples /opt/webpot/c2_enum /opt/webpot/db /opt/webpot/logs
+
+[Install]
+WantedBy=multi-user.target
